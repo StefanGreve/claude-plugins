@@ -19,8 +19,9 @@ allowed-tools:
 # Commit message
 
 Return the commit message and nothing else: a single fenced `text` block, with no preamble, explanation, or
-follow-up. The invoker copies it as is, so anything around it is noise. Two cases are exempt: an empty index,
-which gets one sentence instead, and `atomic`, which keeps the output described in its section.
+follow-up. The invoker copies it as is, so anything around it is noise. That includes a sentence explaining the
+form you chose or describing the staged set. Two cases are exempt: an empty index, which gets one sentence
+instead, and `atomic`, which keeps the output described in its section.
 
 Do not run `git commit` unless explicitly asked to; this skill produces the message, not the commit.
 
@@ -56,18 +57,25 @@ nothing else.
 
 ## Choose the form
 
-The invocation selects the form; without a form argument, use `minimal`. Do not switch to a longer form
-because the change is large: the size of the diff has no bearing on the form.
+The invocation selects the form; without a form argument, use `minimal`. Read the form from the arguments of
+the current invocation alone. A form named by an earlier invocation in the same conversation does not carry
+over, so an invocation without an argument is `minimal` even directly after a `verbose` one.
 
-| Form       | Body                                         | Bullets               | Lines per bullet |
-|------------|----------------------------------------------|-----------------------|------------------|
-| `minimal`  | Summary line only                            | none                  | -                |
-| `normal`   | Summary line, blank line, bullets            | 2-3                   | 1-2              |
-| `verbose`  | As `normal`                                  | up to 4, prefer fewer | 2-3              |
-| `detailed` | As `verbose`, plus an optional ASCII diagram | up to 6               | 3-5              |
+Do not switch to a longer form on your own judgment. The size of the diff has no bearing on the form, and
+neither has a cause worth explaining or a decision worth recording: a `minimal` message names the intent and
+leaves the reasons out, however much the change has to say.
 
-The limits are ceilings, not quotas. Never pad a bullet to reach a line count, and when a change has less to
-say than the form allows, write fewer bullets in the requested form rather than switching to another.
+| Form       | Body                                         | Bullets cover                       | Lines per bullet |
+|------------|----------------------------------------------|-------------------------------------|------------------|
+| `minimal`  | Summary line only                            | -                                   | -                |
+| `normal`   | Summary line, blank line, bullets            | the main parts of the change        | 1-2              |
+| `verbose`  | As `normal`                                  | also the secondary parts and causes | 2-3              |
+| `detailed` | As `verbose`, plus an optional ASCII diagram | every part worth recording          | 3-5              |
+
+No form sets a number of bullets. Each step up in verbosity covers more of the change, so it usually holds
+more bullets, but the change decides how many: write one bullet for each part worth recording at that level.
+Never pad the list or a bullet to look thorough, and never merge parts to look brief. A change with little to
+say gets few bullets in the requested form, not a switch to another form.
 
 **minimal** - a single-line summary. A large change still gets one line, which names the dominant intent of
 the change rather than listing its parts.
@@ -76,7 +84,8 @@ the change rather than listing its parts.
 Strip comment
 ```
 
-**normal** - a summary line, a blank line, then two or three `*` bullets of one or two lines each.
+**normal** - a summary line, a blank line, then `*` bullets of one or two lines each for the main parts of the
+change.
 
 ```text
 Pin pwsh to its absolute path in the reminder task
@@ -86,8 +95,8 @@ Pin pwsh to its absolute path in the reminder task
 * Keep the working directory unset so relative paths fail loudly
 ```
 
-**verbose** - as `normal`, but each bullet runs two to three lines and the message holds at most four
-bullets. Prefer fewer when they cover the change.
+**verbose** - as `normal`, but each bullet runs two to three lines, and the bullets also cover the secondary
+parts of the change and the causes behind them.
 
 ```text
 Harden Claude Code settings for macOS and Windows
@@ -99,10 +108,10 @@ Harden Claude Code settings for macOS and Windows
   longer be selected
 ```
 
-**detailed** - as `verbose`, but each bullet runs three to five lines and the message holds at most six
-bullets. Add an ASCII diagram only when it shows structure that prose conveys poorly, such as a data flow, a
-state transition, or a directory layout; most detailed messages need none. Place it after the bullets,
-separated by a blank line, indent it by two spaces, and keep its lines within 80 characters.
+**detailed** - as `verbose`, but each bullet runs three to five lines, and the bullets cover every part of the
+change worth recording. Add an ASCII diagram only when it shows structure that prose conveys poorly, such as a
+data flow, a state transition, or a directory layout; most detailed messages need none. Place it after the
+bullets, separated by a blank line, indent it by two spaces, and keep its lines within 80 characters.
 
 ```text
 Route reminder output through the shared log writer
@@ -123,6 +132,9 @@ Route reminder output through the shared log writer
 
 A convention read from the repository's history takes precedence over the rules in this section.
 
+- The summary line summarizes the whole staged set in every form. It names the intent the parts share and never
+  leads with one part or lists them, as `Fix the parser and correct stale docs` does. In a multiline message the
+  bullets carry the parts.
 - Imperative mood, capitalized, no trailing period.
 - At most 72 characters, including any ticket prefix.
 - No `type(scope):` prefix, unless the repository's history uses one.
