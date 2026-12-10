@@ -1,5 +1,7 @@
 # Plan: <feature or change, in a few words>
 
+#<repository> #plans
+
 Retires the `<entry title>` entry under `<section>` in [[<repository>/tasks/index]]. Every step below stands on
 its own: it names the files, the change, how to verify it, and what "done" looks like, so the work can stop and
 resume between any two steps with the suite green.
@@ -9,7 +11,10 @@ How to use this template:
 
 - Replace every <placeholder>. Delete a section that has nothing to say rather than leaving it empty.
 - Drop the sentence about the tasks index below the title when no task there tracks the change.
-- Build the Contents list from the final headings, so that every link matches the anchor of its heading.
+- Build the table of contents from the final `##` and `###` headings, so that every link matches its heading.
+  Links carry the vault-relative path of the plan, as in `[[gelyn/plans/plan-themes#Goal|Goal]]`, and leave
+  `:`, `|`, `^`, `#`, `[` and `]` out of the heading part, which Obsidian does not accept there.
+- Keep `---` directly above every `##` except the first, as the vault's file format requires.
 - Write the plan before the first edit, and update it when a step lands differently than planned, so the file
   stays the record of what was decided and why.
 - Keep lines at 120 characters and the file ASCII only.
@@ -20,18 +25,16 @@ How to use this template:
   `[<label>]: <url>` line when the plan cites none.
 -->
 
-## Contents
-
-- [Plan: <feature or change, in a few words>](#plan-feature-or-change-in-a-few-words)
-  - [Contents](#contents)
-  - [Goal](#goal)
-  - [What <the source> contributes](#what-the-source-contributes)
-  - [What was verified about <the dependency>](#what-was-verified-about-the-dependency)
-  - [Decisions](#decisions)
-  - [Step 1: <name>](#step-1-name)
-  - [Step N: <name>](#step-n-name)
-  - [Out of scope](#out-of-scope)
-  - [Open assumptions](#open-assumptions)
+>[!SUMMARY] Table of Contents
+>
+> - [[<repository>/plans/<file>#Goal|Goal]]
+> - [[<repository>/plans/<file>#What <the source> contributes|What <the source> contributes]]
+> - [[<repository>/plans/<file>#What was verified about <the dependency>|What was verified about <the dependency>]]
+> - [[<repository>/plans/<file>#Decisions|Decisions]]
+> - [[<repository>/plans/<file>#Step 1 <name>|Step 1: <name>]]
+> - [[<repository>/plans/<file>#Step N <name>|Step N: <name>]]
+> - [[<repository>/plans/<file>#Out of scope|Out of scope]]
+> - [[<repository>/plans/<file>#Open assumptions|Open assumptions]]
 
 ## Goal
 
@@ -39,6 +42,7 @@ How to use this template:
 follows (name the precedent in the code base), and what it deliberately leaves alone. State what already
 exists that the change builds on, with the file or the test that proves it.>
 
+---
 ## What <the source> contributes
 
 <For a change prompted by an article, an issue, or another project: what carries over and what does not, each
@@ -54,6 +58,7 @@ Do not carry over:
 - **<Idea>.** <Why it does not apply here. Name the constraint, such as the runtime, the deployment, or a
   documented principle of the project.>
 
+---
 ## What was verified about <the dependency>
 
 Checked on <YYYY-MM-DD> against <the published package, the documentation, the live service>, so that
@@ -66,6 +71,7 @@ step <N> does not rest on memory:
 
 <One paragraph on what the table settles, such as a URL shape, a version, or an API that a step calls.>
 
+---
 ## Decisions
 
 Each is a choice the steps below assume. Reopen one here before changing a step that depends on it.
@@ -73,6 +79,7 @@ Each is a choice the steps below assume. Reopen one here before changing a step 
 1. **<Decision>.** <The reason, the precedent it follows, and the alternative it rules out.>
 2. **<Decision>.** <...>
 
+---
 ## Step 1: <name>
 
 **Files**
@@ -97,15 +104,18 @@ Each is a choice the steps below assume. Reopen one here before changing a step 
 **Done when** <one sentence a reviewer can check: the suite is green at N, the output contains X, a grep lists
 the same files for both of two symbols.>
 
+---
 ## Step N: <name>
 
 <Same four parts. Later steps may name what an earlier step left temporary, such as a key added for a check,
 and say which step removes it or makes it permanent.>
 
+---
 ## Out of scope
 
 - **<Item>.** <Why it is left out, and where it is recorded, such as a new task through `marginalia:file`.>
 
+---
 ## Open assumptions
 
 Each is believed true and is checked at the step named. A wrong one changes that step, not the plan.

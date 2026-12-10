@@ -1,6 +1,16 @@
 # Research: {title}
 
+#{repository} #notes
+
 Started {date}. Every claim names a row in Sources, and every row records when it was checked.
+
+>[!SUMMARY] Table of Contents
+>
+> - [[{repository}/notes/{file}#Question|Question]]
+> - [[{repository}/notes/{file}#Answer|Answer]]
+> - [[{repository}/notes/{file}#Threads|Threads]]
+> - [[{repository}/notes/{file}#Sources|Sources]]
+> - [[{repository}/notes/{file}#Open questions|Open questions]]
 
 ## Question
 
@@ -8,17 +18,20 @@ Started {date}. Every claim names a row in Sources, and every row records when i
 {question}
 <!-- end:question -->
 
+---
 ## Answer
 
 <!-- begin:answer -->
 Pending. Written after every thread has finished.
 <!-- end:answer -->
 
+---
 ## Threads
 
 <!-- begin:threads -->
 <!-- end:threads -->
 
+---
 ## Sources
 
 <!-- begin:sources -->
@@ -26,6 +39,7 @@ Pending. Written after every thread has finished.
 | ------ | ---------------- | ------- |
 <!-- end:sources -->
 
+---
 ## Open questions
 
 <!-- begin:open-questions -->

@@ -167,7 +167,12 @@ def command_init(args: argparse.Namespace) -> None:
             print(f"{path} exists, nothing to do")
             return
         text = TEMPLATE.read_text(encoding="utf-8")
+        if not args.repository:
+            # outside a vault, wikilinks and tags have nothing to resolve against
+            text = re.sub(r"(?m)^(#\{repository\} #notes|>.*)\n\n?", "", text)
         for placeholder, value in (
+            ("{repository}", args.repository or ""),
+            ("{file}", path.stem),
             ("{title}", args.title),
             ("{question}", args.question.strip()),
             ("{date}", datetime.date.today().isoformat()),
@@ -219,6 +224,7 @@ def parse_arguments(argv: list[str]) -> argparse.Namespace:
     init.add_argument("file")
     init.add_argument("--title", required=True)
     init.add_argument("--question", required=True)
+    init.add_argument("--repository", help="repository name for the vault tag line; omit outside a vault")
     init.set_defaults(handler=command_init)
 
     section = commands.add_parser("section", help="replace or create a region; the body is read from stdin")

@@ -13,13 +13,32 @@ effort: medium
 Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first. It defines the vaults, the folders, the index rule and
 the memory pointer that the steps below refer to.
 
-## 1. Create the folder
+The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`.
 
-Resolve the vault folder as the layout describes. Create every folder of the layout in it, each with an
-`index.md` that holds only its heading, such as `# Tasks`. Never overwrite a file that exists; a second run
-completes a folder and changes nothing else.
+## 1. Set up the vault
 
-## 2. Record it in memory
+Configure the vault, `$HOME/Desktop/vaults/<category>`, by writing each of these files that is missing:
+
+| Template in `templates/obsidian/` | Target in the vault                                  |
+|-----------------------------------|------------------------------------------------------|
+| `community-plugins.json`          | `.obsidian/community-plugins.json`                   |
+| `templates.json`                  | `.obsidian/templates.json`                           |
+| `templater-data.json`             | `.obsidian/plugins/templater-obsidian/data.json`     |
+| `tasks-data.json`                 | `.obsidian/plugins/obsidian-tasks-plugin/data.json`  |
+| `ToC.md`                          | `template/ToC.md`                                    |
+
+Never overwrite a file that exists, because Obsidian keeps the user's own settings there. Only the settings are
+written, not the plugin code. When any file was written, tell the user to reopen the vault in Obsidian, turn off
+restricted mode, and install Tasks and Templater from the community plugins, which then pick up these settings.
+
+## 2. Create the folder
+
+Resolve the vault folder as the layout describes. Create every folder of the layout in it. Each folder except
+`assets/` gets an `index.md`: `tasks/` from `tasks-index.md`, every other folder from `index.md`, with the
+folder's name as title and a one-sentence description of what it holds. Never overwrite a file that exists; a
+second run completes a folder and changes nothing else.
+
+## 3. Record it in memory
 
 In the repository's memory folder:
 
@@ -41,7 +60,7 @@ In the repository's memory folder:
 - Add the pointer line from the layout to `MEMORY.md`, unless it is already there. Create `MEMORY.md` if it is
   missing. Leave every other line as it is.
 
-## 3. Fold existing notes
+## 4. Fold existing notes
 
 Personal notes often sit at the repository root, git-ignored or untracked. List them:
 
@@ -54,8 +73,10 @@ target, following the layout, and wait for confirmation. A file can map to sever
 `todo.md` whose ideas section belongs in `ideas/`. Once confirmed:
 
 1. Copy every source into `$HOME/Desktop/vaults/.migration-backup/<name>-<yyyy-MM-dd>/` unchanged.
-2. Write the targets. Content moves unchanged, except that entries are split by the index rule and references to
-   the old file names become wikilinks to their new location.
+2. Write the targets. Content moves unchanged, except that it takes the file format of the layout (tag line,
+   table of contents in place of a `## Contents` list, `---` rules, `#task` lines without a `created` field),
+   entries are split by the index rule, and references to the old file names become wikilinks to their new
+   location.
 3. Verify that every heading and every task line of each source appears in a target.
 4. Delete the sources, and update memory files of the repository that name an old path.
 

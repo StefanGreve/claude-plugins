@@ -38,7 +38,7 @@ When the input is empty, ask for a question and stop.
 is missing. Pass section bodies on stdin through a quoted heredoc.
 
 ```sh
-python <script> init <file> --title "<topic>" --question "<the question as given>"
+python <script> init <file> --title "<topic>" --question "<the question as given>" [--repository <name>]
 python <script> section <file> <id> [--parent <id>] <<'EOF'
 <markdown body>
 EOF
@@ -46,10 +46,11 @@ python <script> source <file> --source "<url or path>" --confirms "<the fact it 
 python <script> list <file>
 ```
 
-`init` does nothing when the file exists. `section` replaces the body of `<id>`, or creates the region at the
-end of `--parent`, which defaults to `threads`. `source` adds or updates one Sources row, keyed by `--source`.
-`list` prints every region with the first line of its body. Every call locks the file, so parallel calls from
-subagents are safe.
+`init` does nothing when the file exists. Pass `--repository` with the repository's folder name when the file
+goes into the vault: it fills the tag line and the table of contents, which `init` leaves out otherwise.
+`section` replaces the body of `<id>`, or creates the region at the end of `--parent`, which defaults to
+`threads`. `source` adds or updates one Sources row, keyed by `--source`. `list` prints every region with the
+first line of its body. Every call locks the file, so parallel calls from subagents are safe.
 
 ## Source order
 

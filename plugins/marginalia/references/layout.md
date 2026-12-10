@@ -12,7 +12,7 @@ every workstation through the vault's own sync and never appear in a commit.
 | `$HOME/Desktop/repos/github/<name>`     | `$HOME/Desktop/vaults/github`    |
 
 `github` holds forks of open-source projects. Each vault holds one folder per repository, named like the
-repository's folder.
+repository's folder, plus the vault's own `.obsidian/` and `template/` folders.
 
 ## Resolving the vault folder
 
@@ -24,46 +24,87 @@ repository's folder.
 
 ## Folders
 
-| Folder     | Holds                                                         | Dedicated files       |
-|------------|---------------------------------------------------------------|-----------------------|
-| `notes/`   | Findings, environment quirks, research results                | `<slug>.md`, `research-<topic>.md` |
-| `ideas/`   | Ideas that are not yet tasks                                  | `<slug>.md`           |
-| `plans/`   | Implementation plans                                          | `plan-<feature>.md`   |
-| `tasks/`   | Open work                                                     | `task-<slug>.md`      |
-| `reviews/` | Reviews and audits of the repository                          | `<slug>.md`           |
-| `perf/`    | Performance notes, measurements and benchmark results         | `<slug>.md`, `benchmarks.md` |
+| Folder     | Holds                                                 | Dedicated files                    |
+|------------|-------------------------------------------------------|------------------------------------|
+| `notes/`   | Findings, environment quirks, research results        | `<slug>.md`, `research-<topic>.md` |
+| `ideas/`   | Ideas that are not yet tasks                          | `<slug>.md`                        |
+| `plans/`   | Implementation plans                                  | `plan-<feature>.md`                |
+| `tasks/`   | Open work                                             | `task-<slug>.md`                   |
+| `reviews/` | Reviews and audits of the repository                  | `<slug>.md`                        |
+| `perf/`    | Performance notes, measurements and benchmark results | `<slug>.md`, `benchmarks.md`       |
+| `assets/`  | Images, PDFs, logs and other files that are not notes | the original file name             |
 
-A `<slug>` is two to four lowercase words joined by hyphens.
+A `<slug>` is two to four lowercase words joined by hyphens. `assets/` has no `index.md`; a note links to the
+file it needs.
 
 ## The index rule
 
-Every folder has an `index.md`, which is a table of contents and nothing more:
+Every folder except `assets/` has an `index.md`, which is a table of contents and nothing more:
 
 - An entry of one to five lines sits in `index.md` itself.
 - A longer entry gets a dedicated file. `index.md` then holds a one-line summary of it, written as a wikilink to
   that file.
 - `index.md` may group its entries under `##` headings, as the tasks index does with its priorities.
-- Task entries are checkbox items, `- [ ] <text>`. A finished task is deleted, never checked.
+
+## Tasks
+
+Tasks use the Tasks plugin's Dataview format, which stays ASCII:
 
 ```markdown
-# Tasks
-
-## Now
-
-- [ ] Rename the `--out` option to `--output` in the CLI help
-- [ ] [[gelyn/tasks/task-ipv6-prefix|Report the HttpListener IPv6 prefix bug to dotnet/runtime]]
+- [ ] #task Rename the `--out` option to `--output` in the CLI help [created:: 2026-12-10]
+- [ ] #task [[gelyn/tasks/task-ipv6-prefix|Report the HttpListener IPv6 prefix bug to dotnet/runtime]] [created:: 2026-12-10]
 ```
+
+`#task` is the plugin's global filter. A finished task is deleted, never checked, so no done date is recorded. A
+task whose creation date is unknown, such as one migrated from an older file, has no `created` field.
+
+## File format
+
+Every note follows the shape of the user's Obsidian wiki, with an H1 title kept on top:
+
+```markdown
+# <Title>
+
+#<repo> #<folder>
+
+>[!SUMMARY] Table of Contents
+>
+> - [[<repo>/<folder>/<file>#First Heading|First Heading]]
+>     - [[<repo>/<folder>/<file>#Sub Heading|Sub Heading]]
+> - [[<repo>/<folder>/<file>#Second Heading|Second Heading]]
+
+## First Heading
+
+...
+
+---
+## Second Heading
+```
+
+- **Tag line.** The repository name and the folder, as in `#gelyn #plans`. Folder tags are plural, so they never
+  match the Tasks filter `#task`.
+- **Table of contents.** Only in a file with two or more `##` headings. It lists the `##` and `###` headings in
+  order, nesting `###` by four spaces. The heading part of a link leaves out `:`, `|`, `^`, `#`, `[` and `]`,
+  which Obsidian does not accept there, while the display text keeps the heading as written. Update the table
+  whenever a heading changes.
+- **Rules.** `---` sits directly above every `##` except the first, with no blank line between them.
+- **Callouts.** `> [!note] Note`, `> [!tip] Tip` and `> [!warning] Warning`, each followed by `>` lines.
+- **No frontmatter.** The tag line carries the tags.
+- ASCII only, lines wrapped at 120 characters. A table row or a line holding one wikilink may run longer.
+
+## Templates
+
+`templates/` at the plugin root holds the starting point of every common file: `index.md`, `tasks-index.md`,
+`note.md`, `task.md`, `review.md` and `benchmarks.md`. Replace every `{placeholder}`, drop a placeholder line
+that has nothing to say, and build the table of contents from the final headings. `templates/obsidian/` holds the
+vault configuration that `marginalia:init` writes.
 
 ## Links
 
 Links are Obsidian wikilinks with the path relative to the vault root, as in `[[gelyn/perf/notes#1.1 Measuring]]`
 or `[[gelyn/tasks/task-ipv6-prefix|Summary]]`. Every repository folder holds files named `index.md` and
-`notes.md`, so a bare `[[index]]` resolves to an arbitrary repository. Leave out the `.md` extension.
-
-## Files
-
-- ASCII only, lines wrapped at 120 characters.
-- No YAML frontmatter, so the files read the same inside and outside Obsidian.
+`notes.md`, so a bare `[[index]]` resolves to an arbitrary repository. Leave out the `.md` extension, except for
+an asset, whose link keeps its extension: `![[gelyn/assets/flame-graph.png]]`.
 
 ## Memory pointer
 

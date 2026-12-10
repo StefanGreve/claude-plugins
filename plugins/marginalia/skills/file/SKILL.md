@@ -1,10 +1,10 @@
 ---
 name: file
 description: Write a note, idea, plan, task, review or benchmark result for the current repository into its
-  marginalia vault folder, and retire tasks once they are done.
+  marginalia vault folder, move an existing file into it, and retire tasks once they are done.
 when_to_use: When asked to save, add, note down or record something for this project, such as "save this as a
-  plan", "add this to the project notes", "add a task", or "save the benchmark results", and whenever a task
-  tracked in the vault is finished.
+  plan", "add this to the project notes", "add a task", or "save the benchmark results"; when asked to put,
+  move or file an existing file into the vault; and whenever a task tracked in the vault is finished.
 model: sonnet
 effort: medium
 ---
@@ -13,30 +13,52 @@ effort: medium
 
 Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first, then resolve the vault folder as it describes. When
 the folder does not exist, stop and ask the user to run `/marginalia:init`. Never fall back to a file at the
-repository root.
+repository root. The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`.
 
 ## Choose the target
 
-| The request mentions                          | Target                               |
-|-----------------------------------------------|--------------------------------------|
-| a plan, steps for a feature                   | `plans/`                             |
-| a note, a finding, something to remember      | `notes/`                             |
-| an idea, something to consider later          | `ideas/`                             |
-| a task, a todo, something left to do          | `tasks/`                             |
-| a review, an audit                            | `reviews/`                           |
-| benchmark results, measurements               | `perf/benchmarks.md`                 |
-| other performance notes                       | `perf/`                              |
+| The request mentions                          | Target                               | Template        |
+|-----------------------------------------------|--------------------------------------|-----------------|
+| a plan, steps for a feature                   | `plans/`                             | `note.md`       |
+| a note, a finding, something to remember      | `notes/`                             | `note.md`       |
+| an idea, something to consider later          | `ideas/`                             | `note.md`       |
+| a task, a todo, something left to do          | `tasks/`                             | `task.md`       |
+| a review, an audit                            | `reviews/`                           | `review.md`     |
+| benchmark results, measurements               | `perf/benchmarks.md`                 | `benchmarks.md` |
+| other performance notes                       | `perf/`                              | `note.md`       |
+| an image, a PDF, a log or another non-note    | `assets/`                            | -               |
 
-When the request fits none of these, or two equally, ask which folder before writing.
+When the request fits none of these, or two equally, ask which folder before writing. A plan for a feature that
+needs research and steps is the job of `marginalia:blueprint`; suggest it instead of writing a short note.
 
 ## Write the entry
 
 - Apply the index rule: up to five lines go into the folder's `index.md`, anything longer into a dedicated file
   with a one-line wikilink summary in `index.md`. Write the file and its index line in the same step.
+- A dedicated file starts from its template and follows the file format of the layout: H1, tag line, table of
+  contents once it has two `##` headings, `---` above every later `##`.
+- A task line is `- [ ] #task <text> [created:: <today as yyyy-MM-dd>]`, under the heading of `tasks/index.md`
+  that matches its urgency. A long task links its file in place of `<text>`.
 - When an entry on the same subject exists, update it instead of adding a second one.
 - Benchmark results are appended to `perf/benchmarks.md` under a `## <yyyy-MM-dd> <short commit>` heading, with
-  the command that produced them and the machine they ran on. Append; never rewrite earlier results.
+  the command that produced them and the machine they ran on. Create the file from `benchmarks.md` on first use,
+  and list it in `perf/index.md`. Append; never rewrite earlier results.
 - Reply with the path written and the index line, so the user sees where it went.
+
+## Place an existing file
+
+When asked to put a file into the vault, move it:
+
+1. Run `git ls-files --error-unmatch <file>` from its repository. When git tracks the file, stop: moving it out
+   would delete it from the repository. Suggest copying its content into a note instead.
+2. Choose the target from the table above, by the file's content when its name does not settle it.
+3. **A Markdown file** takes the file format of the layout: an H1 if it has none, the tag line, a table of contents
+   in place of a `## Contents` list, `---` rules, and wikilinks in place of references to files that are now in
+   the vault. Give it a slug name and an index line.
+4. **Any other file** goes to `assets/` under its own name. Link it with `![[<repo>/assets/<name>]]` from the note
+   the user names, or ask which note should link it.
+5. Compare the written file with the original: for Markdown, every heading and every list item must be present;
+   for any other file, the bytes must match. Delete the original only then, and report both paths.
 
 ## Retire a finished task
 

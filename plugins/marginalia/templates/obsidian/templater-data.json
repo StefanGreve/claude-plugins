@@ -1,0 +1,6 @@
+{
+  "templates_folder": "template",
+  "trigger_on_file_creation": false,
+  "enable_system_commands": false,
+  "syntax_highlighting": true
+}
