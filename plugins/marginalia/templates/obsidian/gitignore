@@ -1,0 +1,5 @@
+# Obsidian rewrites these on every layout change, so two workstations would conflict on them constantly
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/

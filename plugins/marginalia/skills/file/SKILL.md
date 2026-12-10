@@ -5,6 +5,8 @@ description: Write a note, idea, plan, task, review or benchmark result for the 
 when_to_use: When asked to save, add, note down or record something for this project, such as "save this as a
   plan", "add this to the project notes", "add a task", or "save the benchmark results"; when asked to put,
   move or file an existing file into the vault; and whenever a task tracked in the vault is finished.
+allowed-tools:
+  - Bash(marginalia-sync push *)
 model: sonnet
 effort: medium
 ---
@@ -13,7 +15,9 @@ effort: medium
 
 Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first, then resolve the vault folder as it describes. When
 the folder does not exist, stop and ask the user to run `/marginalia:init`. Never fall back to a file at the
-repository root. The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`.
+repository root. The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`. The sync command is
+`marginalia-sync push "<message>"`. Run it in exactly this form, which `allowed-tools`
+pre-approves.
 
 ## Choose the target
 
@@ -43,7 +47,9 @@ needs research and steps is the job of `marginalia:blueprint`; suggest it instea
 - Benchmark results are appended to `perf/benchmarks.md` under a `## <yyyy-MM-dd> <short commit>` heading, with
   the command that produced them and the machine they ran on. Create the file from `benchmarks.md` on first use,
   and list it in `perf/index.md`. Append; never rewrite earlier results.
-- Reply with the path written and the index line, so the user sees where it went.
+- Commit and push as the layout's Sync section describes, once per request, after the entry and its index line
+  are both written.
+- Reply with the path written, the index line and the sync result, so the user sees where it went.
 
 ## Place an existing file
 
@@ -76,4 +82,5 @@ Three cases need more than a plain deletion:
   all, delete it and say which of the two it was.
 
 A deletion is reported, never silent. State in chat which entry was removed and under which of the cases above,
-so the vault and the conversation agree.
+so the vault and the conversation agree. Commit and push it as the layout's Sync section describes, with a
+message such as `<repo>: retire task-<slug>`; the history keeps the deleted entry recoverable.

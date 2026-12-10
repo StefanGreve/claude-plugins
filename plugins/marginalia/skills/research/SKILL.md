@@ -5,6 +5,8 @@ description: Research a question with up to three parallel subagents and collect
 when_to_use: When asked to research a topic, compare options, or gather facts before planning a feature.
 argument-hint: "<research question>"
 disable-model-invocation: true
+allowed-tools:
+  - Bash(marginalia-sync push *)
 model: opus
 effort: max
 ---
@@ -30,7 +32,11 @@ When the input is empty, ask for a question and stop.
 - **Shape.** `${CLAUDE_SKILL_DIR}/assets/research-template.md`. Every region between `<!-- begin:<id> -->` and
   `<!-- end:<id> -->` is written through the script below, never by hand. The markers stay in the file so that
   a later run can update it.
-- **Reply.** Once the file is complete, reply with its path.
+- **Sync.** In the vault, commit and push once the synthesis is written, as the layout's Sync section describes,
+  with the message `<repo>: research <short-topic>`. Subagents never sync, so their parallel writes cannot race.
+  The command is `marginalia-sync push "<message>"`, run in exactly this form,
+  which `allowed-tools` pre-approves.
+- **Reply.** Once the file is complete, reply with its path and the sync result.
 
 ## Script
 

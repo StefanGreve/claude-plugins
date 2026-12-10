@@ -1,0 +1,17 @@
+{
+  "description": "Pull the current repository's marginalia vault when a session starts",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/bin/marginalia-sync\" pull",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

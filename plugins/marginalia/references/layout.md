@@ -106,6 +106,20 @@ or `[[gelyn/tasks/task-ipv6-prefix|Summary]]`. Every repository folder holds fil
 `notes.md`, so a bare `[[index]]` resolves to an arbitrary repository. Leave out the `.md` extension, except for
 an asset, whose link keeps its extension: `![[gelyn/assets/flame-graph.png]]`.
 
+## Sync
+
+Each vault is a git repository of its own, pushed to a private remote. Its commits use the identity
+`marginalia <marginalia@vault.invalid>`, set in the vault repository only, so they never count toward the user's
+GitHub contribution graph.
+
+- A `SessionStart` hook runs `marginalia-sync pull` and reports only when the pull failed.
+- After every write, commit and push through the same script, with a message naming the repository and the
+  change, such as `gelyn: add task-crank` or `gelyn: retire task-search`. Each writing skill names the exact
+  command. Run it in that form, without a `bash` prefix, because its `allowed-tools` entry and the user's
+  permission rule match only that form.
+- Relay a failed pull or push to the user as the script words it. Never force-push, reset or resolve a conflict
+  in the vault without the user's go-ahead.
+
 ## Memory pointer
 
 `marginalia:init` writes the pointer into the repository's Claude Code memory folder,

@@ -4,6 +4,8 @@ description: Create the vault folder that holds a repository's personal notes, r
   fold existing note files from the repository root into it.
 when_to_use: When asked to set up notes, a vault, or marginalia for the current repository.
 disable-model-invocation: true
+allowed-tools:
+  - Bash(marginalia-sync push *)
 model: sonnet
 effort: medium
 ---
@@ -13,7 +15,9 @@ effort: medium
 Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first. It defines the vaults, the folders, the index rule and
 the memory pointer that the steps below refer to.
 
-The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`.
+The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`. The sync command is
+`marginalia-sync push "<message>"`. Run it in exactly this form, which `allowed-tools`
+pre-approves.
 
 ## 1. Set up the vault
 
@@ -26,6 +30,13 @@ Configure the vault, `$HOME/Desktop/vaults/<category>`, by writing each of these
 | `templater-data.json`             | `.obsidian/plugins/templater-obsidian/data.json`     |
 | `tasks-data.json`                 | `.obsidian/plugins/obsidian-tasks-plugin/data.json`  |
 | `ToC.md`                          | `template/ToC.md`                                    |
+| `gitignore`                       | `.gitignore`                                         |
+
+When the vault is not a git repository yet, run `git init -b master` in it, then set the identity of the
+layout's Sync section with `git config user.name` and `git config user.email`, without `--global`. Never change
+the global git config. When the current repository sets `core.sshCommand` locally, set the same value in the
+vault, so the vault reaches the same SSH agent. Tell the user to create a private remote repository and connect it with
+`git remote add origin <url>` and `git push -u origin master`; until then, commits stay local.
 
 Never overwrite a file that exists, because Obsidian keeps the user's own settings there. Only the settings are
 written, not the plugin code. When any file was written, tell the user to reopen the vault in Obsidian, turn off
@@ -80,4 +91,6 @@ target, following the layout, and wait for confirmation. A file can map to sever
 3. Verify that every heading and every task line of each source appears in a target.
 4. Delete the sources, and update memory files of the repository that name an old path.
 
-Reply with the vault folder, the files written, and the location of the backup.
+Commit and push the vault folder as the layout's Sync section describes, with the message
+`<repo>: initialize`. Reply with the vault folder, the files written, the location of the backup, and the sync
+result.

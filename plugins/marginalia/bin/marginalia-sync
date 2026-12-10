@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Sync the marginalia vault of the current repository through git.
+#
+#   marginalia-sync pull               rebase onto the remote; quiet unless something needs attention
+#   marginalia-sync push <message>     commit the repository's vault folder, rebase, push
+#
+# Prints nothing and exits 0 when the repository is outside the tracked locations, the vault is not a git
+# repository, or it has no upstream, so the hook stays silent for repositories that do not use marginalia.
+set -uo pipefail
+
+action=${1:-}
+case "$action" in
+pull) ;;
+push) [ -n "${2:-}" ] || { echo "usage: marginalia-sync push <message>" >&2; exit 2; } ;;
+*) echo "usage: marginalia-sync pull | marginalia-sync push <message>" >&2; exit 2 ;;
+esac
+project=${CLAUDE_PROJECT_DIR:-$PWD}
+
+root=$(git -C "$project" rev-parse --show-toplevel 2>/dev/null) || exit 0
+name=$(basename "$root")
+category=$(basename "$(dirname "$root")")
+case "$category" in private | work | github) ;; *) exit 0 ;; esac
+[ "$(cd "$(dirname "$(dirname "$root")")" && pwd)" = "$(cd "$HOME/Desktop/repos" 2>/dev/null && pwd)" ] || exit 0
+
+vault="$HOME/Desktop/vaults/$category"
+git -C "$vault" rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
+
+# fail fast offline, and never wait for a passphrase prompt that nobody can answer; extend the configured ssh
+# rather than replacing it, because on Windows only OpenSSH's ssh.exe reaches the keys in the Windows ssh-agent
+ssh_command=$(git -C "$vault" config --get core.sshCommand || echo ssh)
+export GIT_SSH_COMMAND="$ssh_command -o ConnectTimeout=5 -o BatchMode=yes"
+export GIT_TERMINAL_PROMPT=0
+
+has_upstream() { git -C "$vault" rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; }
+
+pull() {
+    has_upstream || return 0
+    if ! out=$(git -C "$vault" pull --rebase --autostash --quiet 2>&1); then
+        if [ -d "$vault/.git/rebase-merge" ] || [ -d "$vault/.git/rebase-apply" ]; then
+            git -C "$vault" rebase --abort >/dev/null 2>&1
+            echo "marginalia: pulling the $category vault hit a merge conflict and was rolled back. The vault is" \
+                "on its local state; resolve it with 'git -C \"$vault\" pull --rebase' before relying on its notes."
+        else
+            echo "marginalia: the $category vault could not be pulled, so its notes may be stale. git said:" \
+                "$(echo "$out" | tail -n 1)"
+        fi
+        return 1
+    fi
+}
+
+case "$action" in
+pull)
+    pull
+    exit 0
+    ;;
+push)
+    message=$2
+    [ -d "$vault/$name" ] || { echo "marginalia: no vault folder at $vault/$name" >&2; exit 2; }
+    git -C "$vault" add -A -- "$name" .gitignore .obsidian template 2>/dev/null
+    if git -C "$vault" diff --cached --quiet; then
+        echo "marginalia: nothing to commit in $vault/$name"
+        exit 0
+    fi
+    git -C "$vault" commit --quiet -m "$message" || exit 1
+    echo "marginalia: committed '$message'"
+    has_upstream || { echo "marginalia: no upstream configured, so the commit stays local"; exit 0; }
+    pull || exit 1
+    if git -C "$vault" push --quiet 2>&1; then
+        echo "marginalia: pushed the $category vault"
+    else
+        echo "marginalia: the push failed; the commit is kept locally and goes out with the next push"
+        exit 1
+    fi
+    ;;
+esac
