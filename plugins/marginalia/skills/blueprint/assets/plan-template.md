@@ -1,14 +1,14 @@
 # Plan: <feature or change, in a few words>
 
-Retires the `<entry title>` entry under `<section>` in `todo.md`. Every step below stands on its own: it names
-the files, the change, how to verify it, and what "done" looks like, so the work can stop and resume between
-any two steps with the suite green.
+Retires the `<entry title>` entry under `<section>` in [[<repository>/tasks/index]]. Every step below stands on
+its own: it names the files, the change, how to verify it, and what "done" looks like, so the work can stop and
+resume between any two steps with the suite green.
 
 <!--
 How to use this template:
 
 - Replace every <placeholder>. Delete a section that has nothing to say rather than leaving it empty.
-- Drop the sentence about `todo.md` below the title when no entry there tracks the change.
+- Drop the sentence about the tasks index below the title when no task there tracks the change.
 - Build the Contents list from the final headings, so that every link matches the anchor of its heading.
 - Write the plan before the first edit, and update it when a step lands differently than planned, so the file
   stays the record of what was decided and why.
@@ -104,7 +104,7 @@ and say which step removes it or makes it permanent.>
 
 ## Out of scope
 
-- **<Item>.** <Why it is left out, and where it is recorded, such as a new entry in `todo.md`.>
+- **<Item>.** <Why it is left out, and where it is recorded, such as a new task through `marginalia:file`.>
 
 ## Open assumptions
 

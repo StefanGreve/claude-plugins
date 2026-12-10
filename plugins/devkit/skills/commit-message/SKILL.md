@@ -2,7 +2,8 @@
 name: commit-message
 description: Write a git commit message in Stefan's conventions, using the one-line `minimal` form by default
   and the bulleted `normal`, `verbose`, or `detailed` forms on request, with a Co-authored-by trailer on
-  multiline messages when Claude wrote the majority of the code.
+  multiline messages when Claude wrote the majority of the code and the repository's history already records
+  coding agents that way.
 when_to_use: After completing a task in a git repository, or whenever asked to suggest, write, reword, or
   review a commit message.
 argument-hint: "[atomic] [minimal|normal|verbose|detailed]"
@@ -158,6 +159,17 @@ These rules apply to every form except `minimal`.
   now makes possible.
 
 ## Trailer
+
+First check whether the repository records coding agents in its history. The command stops at the first match,
+so it scans the whole history at little cost:
+
+```text
+git log -1 --format=%h -i -E --grep="^Co-authored-by:.*(claude|copilot|codex|cursor|gemini|noreply@anthropic\.com)"
+```
+
+If it prints nothing, the repository does not use the trailer, so omit it in every form, whoever wrote the code.
+If it prints a hash, the convention exists and the rules below apply. The threshold of most subjects does not
+apply here: the trailer appears only on commits an agent wrote, so a single match establishes the convention.
 
 When Claude wrote the majority of the code, end a multiline message with a trailer naming the model that wrote
 it, separated from the bullets by a blank line:

@@ -14,6 +14,12 @@
       "category": "conventions"
     },
     {
+      "name": "marginalia",
+      "source": "./plugins/marginalia",
+      "description": "Keep personal notes, plans, tasks and reviews of a repository in an Obsidian vault outside of it",
+      "category": "productivity"
+    },
+    {
       "name": "gelyn",
       "source": {
         "source": "git-subdir",

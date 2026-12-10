@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "marginalia",
+  "version": "0.1.0",
+  "description": "Keep personal notes, plans, tasks and reviews of a repository in an Obsidian vault outside of it",
+  "author": {
+    "name": "Stefan Greve",
+    "email": "stefan.ohlsen.greve@gmail.com"
+  },
+  "homepage": "https://github.com/StefanGreve/claude-plugins",
+  "repository": "https://github.com/StefanGreve/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "obsidian",
+    "planning"
+  ]
+}

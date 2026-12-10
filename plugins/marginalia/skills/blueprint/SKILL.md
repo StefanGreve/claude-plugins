@@ -24,7 +24,10 @@ When the input is empty, ask for a feature description and stop.
 - **File name.** `plan-<short-feature-name>.md`, where `<short-feature-name>` names the feature in two to four
   lowercase words joined by hyphens, as in `plan-themes.md`. When a file with that name already exists, update
   it; do not create a second plan for the same feature.
-- **Location.** The repository root, or the working directory outside a git repository.
+- **Location.** The `plans/` folder of the repository's vault folder, as resolved by
+  `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `plans/index.md`. When the
+  repository has no vault folder, or outside a git repository, the repository root or the working directory.
+  Links to tasks and other notes in the plan are wikilinks, as the layout describes.
 - **Shape.** Read `${CLAUDE_SKILL_DIR}/assets/plan-template.md` before writing. The plan has exactly the
   template's sections, in the template's order, and follows the instructions in its "How to use this template"
   comment. Do not copy that comment into the plan. Keep the `<!-- References -->` marker.

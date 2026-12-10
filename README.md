@@ -18,10 +18,11 @@ claude plugin install devkit@stefangreve-plugins
 
 ## Plugins
 
-| Plugin   | Purpose                                                        |
-| -------- | -------------------------------------------------------------- |
-| `devkit` | Personal skills that drive my day-to-day workflow with Claude  |
-| `gelyn`  | Companion skills for authoring and configuring a gelyn blog    |
+| Plugin       | Purpose                                                                          |
+| ------------ | -------------------------------------------------------------------------------- |
+| `devkit`     | Personal skills that drive my day-to-day workflow with Claude                    |
+| `marginalia` | Personal notes, plans, tasks and reviews of a repository in an Obsidian vault    |
+| `gelyn`      | Companion skills for authoring and configuring a gelyn blog                      |
 
 Claude loads a skill on its own when the request matches its description, so a
 slash command is a shortcut rather than the only entry point. Run `claude plugin
@@ -34,6 +35,7 @@ Validate both manifests before pushing, and treat warnings as errors:
 ```text
 claude plugin validate . --strict
 claude plugin validate ./plugins/devkit --strict
+claude plugin validate ./plugins/marginalia --strict
 ```
 
 To debug a skill against the live source:

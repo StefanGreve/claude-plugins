@@ -24,7 +24,9 @@ When the input is empty, ask for a question and stop.
 - **File name.** `research-<short-topic>.md`, where `<short-topic>` names the topic in two to four lowercase
   words joined by hyphens. When a file with that name already exists, continue it; do not start a second file
   on the same topic.
-- **Location.** The repository root, or the working directory outside a git repository.
+- **Location.** The `notes/` folder of the repository's vault folder, as resolved by
+  `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `notes/index.md`. When the
+  repository has no vault folder, or outside a git repository, the repository root or the working directory.
 - **Shape.** `${CLAUDE_SKILL_DIR}/assets/research-template.md`. Every region between `<!-- begin:<id> -->` and
   `<!-- end:<id> -->` is written through the script below, never by hand. The markers stay in the file so that
   a later run can update it.
