@@ -18,18 +18,15 @@ claude plugin install <plugin>@stefangreve-plugins
 
 ## Plugins
 
-| Plugin                               | Purpose                                                                       |
-| ------------------------------------ | ----------------------------------------------------------------------------- |
-| [`devkit`](docs/devkit.md)           | Personal skills that drive my day-to-day workflow with Claude                 |
-| [`marginalia`](docs/marginalia.md)   | Personal notes, plans, tasks and reviews of a repository in an Obsidian vault |
-| `gelyn`                              | Companion skills for authoring and configuring a gelyn blog                   |
+| Plugin                                          | Purpose                                                                       |
+| ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| [`devkit`](docs/devkit.md)                      | Personal skills that drive my day-to-day workflow with Claude                 |
+| [`marginalia`](docs/marginalia.md)              | Personal notes, plans, tasks and reviews of a repository in an Obsidian vault |
+| [`gelyn`](https://github.com/StefanGreve/gelyn) | Companion skills for authoring and configuring a gelyn blog                   |
 
 Claude loads a skill on its own when the request matches its description, so a
 slash command is a shortcut, not the only entry point. Run `claude plugin
 details <plugin>@stefangreve-plugins` for the current inventory.
-
-The `gelyn` plugin lives in the [gelyn](https://github.com/StefanGreve/gelyn)
-repository, and the marketplace references it from there.
 
 ## Development
 
