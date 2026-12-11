@@ -41,7 +41,8 @@ file it needs.
 
 Every folder except `assets/` has an `index.md`, which is a table of contents and nothing more:
 
-- An entry of one to five lines sits in `index.md` itself.
+- An entry of one to five lines sits in `index.md` itself. In `tasks/`, the measure is sentences instead: a task of
+  one to five sentences, its sub-bullets included, stays a `#task` line in `tasks/index.md`.
 - A longer entry gets a dedicated file. `index.md` then holds a one-line summary of it, written as a wikilink to
   that file.
 - `index.md` may group its entries under `##` headings, as the tasks index does with its priorities.
@@ -90,7 +91,12 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
 - **Rules.** `---` sits directly above every `##` except the first, with no blank line between them.
 - **Callouts.** `> [!note] Note`, `> [!tip] Tip` and `> [!warning] Warning`, each followed by `>` lines.
 - **No frontmatter.** The tag line carries the tags.
-- ASCII only, lines wrapped at 120 characters. A table row or a line holding one wikilink may run longer.
+- **No hard wrapping.** Write every paragraph, list item and callout paragraph as one line, however long.
+  Obsidian's reading view shows each line break in the source, so a paragraph wrapped at 120 characters breaks at
+  arbitrary points there. This rule takes precedence over any general rule to wrap documentation. Line breaks
+  stay where they carry structure: between list items, table rows, callout lines that start a list item, and
+  inside code blocks.
+- ASCII only.
 
 ## Templates
 

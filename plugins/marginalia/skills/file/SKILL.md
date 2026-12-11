@@ -38,9 +38,11 @@ needs research and steps is the job of `marginalia:blueprint`; suggest it instea
 ## Write the entry
 
 - Apply the index rule: up to five lines go into the folder's `index.md`, anything longer into a dedicated file
-  with a one-line wikilink summary in `index.md`. Write the file and its index line in the same step.
+  with a one-line wikilink summary in `index.md`. For a task, count sentences instead of lines: up to five
+  sentences stay in `tasks/index.md`. Write the file and its index line in the same step.
 - A dedicated file starts from its template and follows the file format of the layout: H1, tag line, table of
-  contents once it has two `##` headings, `---` above every later `##`.
+  contents once it has two `##` headings, `---` above every later `##`, and every paragraph and list item on one
+  line, without hard wrapping.
 - A task line is `- [ ] #task <text> [created:: <today as yyyy-MM-dd>]`, under the heading of `tasks/index.md`
   that matches its urgency. A long task links its file in place of `<text>`.
 - When an entry on the same subject exists, update it instead of adding a second one.
@@ -59,8 +61,8 @@ When asked to put a file into the vault, move it:
    would delete it from the repository. Suggest copying its content into a note instead.
 2. Choose the target from the table above, by the file's content when its name does not settle it.
 3. **A Markdown file** takes the file format of the layout: an H1 if it has none, the tag line, a table of contents
-   in place of a `## Contents` list, `---` rules, and wikilinks in place of references to files that are now in
-   the vault. Give it a slug name and an index line.
+   in place of a `## Contents` list, `---` rules, hard-wrapped paragraphs joined into one line each, and wikilinks
+   in place of references to files that are now in the vault. Give it a slug name and an index line.
 4. **Any other file** goes to `assets/` under its own name. Link it with `![[<repo>/assets/<name>]]` from the note
    the user names, or ask which note should link it.
 5. Compare the written file with the original: for Markdown, every heading and every list item must be present;

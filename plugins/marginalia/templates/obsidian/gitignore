@@ -1,3 +1,7 @@
+# A global excludes file often ignores personal notes such as todo*.md or plan*.md in code repositories; in the
+# vault they are the content, and this file takes precedence over core.excludesFile
+!*.md
+
 # Obsidian rewrites these on every layout change, so two workstations would conflict on them constantly
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json

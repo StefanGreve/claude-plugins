@@ -85,7 +85,8 @@ target, following the layout, and wait for confirmation. A file can map to sever
 
 1. Copy every source into `$HOME/Desktop/vaults/.migration-backup/<name>-<yyyy-MM-dd>/` unchanged.
 2. Write the targets. Content moves unchanged, except that it takes the file format of the layout (tag line,
-   table of contents in place of a `## Contents` list, `---` rules, `#task` lines without a `created` field),
+   table of contents in place of a `## Contents` list, `---` rules, `#task` lines without a `created` field,
+   hard-wrapped paragraphs joined into one line each),
    entries are split by the index rule, and references to the old file names become wikilinks to their new
    location.
 3. Verify that every heading and every task line of each source appears in a target.
