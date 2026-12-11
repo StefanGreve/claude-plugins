@@ -1,6 +1,6 @@
 # {title}
 
-#{repo} #{folder}
+#project/{repo} #{folder}
 
 {toc}
 

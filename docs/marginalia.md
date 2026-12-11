@@ -14,6 +14,7 @@ repository under `~/Desktop/repos/<category>/<name>` writes to the vault folder
 | `recall`     | Answer questions from the vault, falling back to the other repositories |
 | `blueprint`  | Write an implementation plan into `plans/`                              |
 | `research`   | Collect research findings into `notes/`                                 |
+| `weave`      | Link notes where it adds insight, normalize and extend topic tags       |
 
 ## Setup
 
@@ -25,6 +26,13 @@ repository. Create a private remote for it and push once:
 git -C ~/Desktop/vaults/private remote add origin <url>
 git -C ~/Desktop/vaults/private push -u origin master
 ```
+
+## Links and tags
+
+`/marginalia:weave [project|vault]` works on the current repository's folder or
+on every repository of its vault. It proposes a short list of links, each with
+the reason it adds, and tag changes, and writes only what you confirm. Canonical
+tags, their aliases and declined proposals live in `tags.md` at the vault root.
 
 ## Sync
 

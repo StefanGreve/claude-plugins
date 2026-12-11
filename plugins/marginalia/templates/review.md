@@ -1,6 +1,6 @@
 # {title}
 
-#{repo} #reviews
+#project/{repo} #reviews
 
 Reviewed `{commit}` on {date}. Scope: {what was reviewed, and what was left out}.
 

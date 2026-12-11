@@ -1,6 +1,6 @@
 # Benchmarks
 
-#{repo} #perf
+#project/{repo} #perf
 
 Results are appended, newest last. Earlier results are never rewritten.
 

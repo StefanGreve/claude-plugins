@@ -3,16 +3,27 @@
 #
 #   marginalia-sync pull               rebase onto the remote; quiet unless something needs attention
 #   marginalia-sync push <message>     commit the repository's vault folder, rebase, push
+#   marginalia-sync push --vault <msg> commit every repository folder of the vault, rebase, push
 #
 # Prints nothing and exits 0 when the repository is outside the tracked locations, the vault is not a git
 # repository, or it has no upstream, so the hook stays silent for repositories that do not use marginalia.
 set -uo pipefail
 
 action=${1:-}
+scope=project
+message=
 case "$action" in
 pull) ;;
-push) [ -n "${2:-}" ] || { echo "usage: marginalia-sync push <message>" >&2; exit 2; } ;;
-*) echo "usage: marginalia-sync pull | marginalia-sync push <message>" >&2; exit 2 ;;
+push)
+    if [ "${2:-}" = --vault ]; then
+        scope=vault
+        message=${3:-}
+    else
+        message=${2:-}
+    fi
+    [ -n "$message" ] || { echo "usage: marginalia-sync push [--vault] <message>" >&2; exit 2; }
+    ;;
+*) echo "usage: marginalia-sync pull | marginalia-sync push [--vault] <message>" >&2; exit 2 ;;
 esac
 project=${CLAUDE_PROJECT_DIR:-$PWD}
 
@@ -54,13 +65,20 @@ pull)
     exit 0
     ;;
 push)
-    message=$2
-    # the repository folder only exists once it holds an entry; the vault's own config is committed regardless
+    # the repository folder only exists once it holds an entry; the vault's own config and tag registry are
+    # committed regardless
     paths=(.gitignore .obsidian template)
-    [ -d "$vault/projects/$name" ] && paths+=("projects/$name")
+    [ -f "$vault/tags.md" ] && paths+=(tags.md)
+    if [ "$scope" = vault ]; then
+        target="the repository folders"
+        [ -d "$vault/projects" ] && paths+=(projects)
+    else
+        target=$name
+        [ -d "$vault/projects/$name" ] && paths+=("projects/$name")
+    fi
     git -C "$vault" add -A -- "${paths[@]}" 2>/dev/null
     if git -C "$vault" diff --cached --quiet; then
-        echo "marginalia: nothing to commit for $name in the $category vault"
+        echo "marginalia: nothing to commit for $target in the $category vault"
         exit 0
     fi
     git -C "$vault" commit --quiet -m "$message" || exit 1

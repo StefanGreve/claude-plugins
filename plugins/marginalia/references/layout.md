@@ -70,7 +70,7 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
 ```markdown
 # <Title>
 
-#<repo> #<folder>
+#project/<repo> #<folder> #<topic> #<topic>
 
 >[!SUMMARY] Table of Contents
 >
@@ -86,8 +86,9 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
 ## Second Heading
 ```
 
-- **Tag line.** The repository name and the folder, as in `#gelyn #plans`. Folder tags are plural, so they never
-  match the Tasks filter `#task`.
+- **Tag line.** The repository as `#project/<repo>`, the folder, and up to three topic tags, as in
+  `#project/gelyn #notes #dotnet #linux`. The first two are structural and follow from the file's path; the
+  topic tags follow the Tags section. Folder tags are plural, so they never match the Tasks filter `#task`.
 - **Table of contents.** Only in a file with two or more `##` headings. It lists the `##` and `###` headings in
   order, nesting `###` by four spaces. The heading part of a link leaves out `:`, `|`, `^`, `#`, `[` and `]`,
   which Obsidian does not accept there, while the display text keeps the heading as written. Update the table
@@ -101,6 +102,18 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
   stay where they carry structure: between list items, table rows, callout lines that start a list item, and
   inside code blocks.
 - ASCII only.
+
+## Tags
+
+Topic tags say what a note is about, while the structural tags say where it lives. The `project/` prefix keeps a
+repository named like a topic, such as `configuration`, apart from that topic.
+
+- A topic tag is lowercase, with hyphens between words, and nests with `/` only once a group has three members,
+  as in `#lang/cpp`. It never equals a folder tag, `task` or a `project/` tag.
+- `tags.md` at the vault root is the registry of topic tags: each canonical tag with its aliases and meaning, and
+  the links and tags the user declined. Read it before adding a topic tag, and use the canonical form it names.
+  A tag it does not list is added only by `marginalia:weave`.
+- Topic tags sit in the tag line only. Task lines carry no tag besides `#task`.
 
 ## Templates
 
@@ -125,9 +138,10 @@ GitHub contribution graph.
 
 - A `SessionStart` hook runs `marginalia-sync pull` and reports only when the pull failed.
 - After every write, commit and push through the same script, with a message naming the repository and the
-  change, such as `gelyn: add task-crank` or `gelyn: retire task-search`. Each writing skill names the exact
-  command. Run it in that form, without a `bash` prefix, because its `allowed-tools` entry and the user's
-  permission rule match only that form.
+  change, such as `gelyn: add task-crank` or `gelyn: retire task-search`. `marginalia-sync push` commits the
+  current repository's folder and `tags.md`; `marginalia-sync push --vault` commits every repository folder.
+  Each writing skill names the exact command. Run it in that form, without a `bash` prefix, because its
+  `allowed-tools` entry and the user's permission rule match only that form.
 - Relay a failed pull or push to the user as the script words it. Never force-push, reset or resolve a conflict
   in the vault without the user's go-ahead.
 

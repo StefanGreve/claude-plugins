@@ -169,7 +169,7 @@ def command_init(args: argparse.Namespace) -> None:
         text = TEMPLATE.read_text(encoding="utf-8")
         if not args.repository:
             # outside a vault, wikilinks and tags have nothing to resolve against
-            text = re.sub(r"(?m)^(#\{repository\} #notes|>.*)\n\n?", "", text)
+            text = re.sub(r"(?m)^(#project/\{repository\} #notes|>.*)\n\n?", "", text)
         for placeholder, value in (
             ("{repository}", args.repository or ""),
             ("{file}", path.stem),

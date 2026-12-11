@@ -1,6 +1,6 @@
 # {title}
 
-#{repo} #tasks
+#project/{repo} #tasks
 
 >[!SUMMARY] Table of Contents
 >

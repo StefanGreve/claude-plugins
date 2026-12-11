@@ -1,6 +1,6 @@
 # Research: {title}
 
-#{repository} #notes
+#project/{repository} #notes
 
 Started {date}. Every claim names a row in Sources, and every row records when it was checked.
 
