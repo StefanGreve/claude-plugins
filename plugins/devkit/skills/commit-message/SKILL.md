@@ -51,7 +51,9 @@ nothing else.
   unstaged work will not match what eventually lands.
 - Unstaged and untracked paths stay out of the message, however relevant they look.
 - A staged file you did not write is still part of the commit. Staging is the filter, not authorship.
-- Skip git-ignored files. `todo.md` and `notes.md` are ignored globally and never belong in a message.
+- Skip git-ignored files.
+- Personal notes live in the marginalia vault, outside the repository. A staged `todo.md`, `notes.md` or
+  `plan-*.md` at the repository root is probably staged by mistake: point it out instead of describing it.
   `git check-ignore -v <path>` settles any doubt.
 - When the staged set spans unrelated concerns, write one message that covers all of it. Splitting it is the
   case `atomic` below exists to handle.

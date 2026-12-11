@@ -6,11 +6,11 @@ Started {date}. Every claim names a row in Sources, and every row records when i
 
 >[!SUMMARY] Table of Contents
 >
-> - [[{repository}/notes/{file}#Question|Question]]
-> - [[{repository}/notes/{file}#Answer|Answer]]
-> - [[{repository}/notes/{file}#Threads|Threads]]
-> - [[{repository}/notes/{file}#Sources|Sources]]
-> - [[{repository}/notes/{file}#Open questions|Open questions]]
+> - [[projects/{repository}/notes/{file}#Question|Question]]
+> - [[projects/{repository}/notes/{file}#Answer|Answer]]
+> - [[projects/{repository}/notes/{file}#Threads|Threads]]
+> - [[projects/{repository}/notes/{file}#Sources|Sources]]
+> - [[projects/{repository}/notes/{file}#Open questions|Open questions]]
 
 ## Question
 

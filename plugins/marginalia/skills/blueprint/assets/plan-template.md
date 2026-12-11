@@ -2,7 +2,7 @@
 
 #<repository> #plans
 
-Retires the `<entry title>` entry under `<section>` in [[<repository>/tasks/index]]. Every step below stands on its own: it names the files, the change, how to verify it, and what "done" looks like, so the work can stop and resume between any two steps with the suite green.
+Retires the `<entry title>` entry under `<section>` in [[projects/<repository>/tasks/index]]. Every step below stands on its own: it names the files, the change, how to verify it, and what "done" looks like, so the work can stop and resume between any two steps with the suite green.
 
 <!--
 How to use this template:
@@ -10,7 +10,7 @@ How to use this template:
 - Replace every <placeholder>. Delete a section that has nothing to say rather than leaving it empty.
 - Drop the sentence about the tasks index below the title when no task there tracks the change.
 - Build the table of contents from the final `##` and `###` headings, so that every link matches its heading.
-  Links carry the vault-relative path of the plan, as in `[[gelyn/plans/plan-themes#Goal|Goal]]`, and leave
+  Links carry the vault-relative path of the plan, as in `[[projects/gelyn/plans/plan-themes#Goal|Goal]]`, and leave
   `:`, `|`, `^`, `#`, `[` and `]` out of the heading part, which Obsidian does not accept there.
 - Keep `---` directly above every `##` except the first, as the vault's file format requires.
 - Write the plan before the first edit, and update it when a step lands differently than planned, so the file
@@ -26,14 +26,14 @@ How to use this template:
 
 >[!SUMMARY] Table of Contents
 >
-> - [[<repository>/plans/<file>#Goal|Goal]]
-> - [[<repository>/plans/<file>#What <the source> contributes|What <the source> contributes]]
-> - [[<repository>/plans/<file>#What was verified about <the dependency>|What was verified about <the dependency>]]
-> - [[<repository>/plans/<file>#Decisions|Decisions]]
-> - [[<repository>/plans/<file>#Step 1 <name>|Step 1: <name>]]
-> - [[<repository>/plans/<file>#Step N <name>|Step N: <name>]]
-> - [[<repository>/plans/<file>#Out of scope|Out of scope]]
-> - [[<repository>/plans/<file>#Open assumptions|Open assumptions]]
+> - [[projects/<repository>/plans/<file>#Goal|Goal]]
+> - [[projects/<repository>/plans/<file>#What <the source> contributes|What <the source> contributes]]
+> - [[projects/<repository>/plans/<file>#What was verified about <the dependency>|What was verified about <the dependency>]]
+> - [[projects/<repository>/plans/<file>#Decisions|Decisions]]
+> - [[projects/<repository>/plans/<file>#Step 1 <name>|Step 1: <name>]]
+> - [[projects/<repository>/plans/<file>#Step N <name>|Step N: <name>]]
+> - [[projects/<repository>/plans/<file>#Out of scope|Out of scope]]
+> - [[projects/<repository>/plans/<file>#Open assumptions|Open assumptions]]
 
 ## Goal
 

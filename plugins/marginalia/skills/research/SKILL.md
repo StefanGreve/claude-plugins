@@ -28,7 +28,8 @@ When the input is empty, ask for a question and stop.
   on the same topic.
 - **Location.** The `notes/` folder of the repository's vault folder, as resolved by
   `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `notes/index.md`. When the
-  repository has no vault folder, or outside a git repository, the repository root or the working directory.
+  repository has no vault folder, stop and ask the user to run `/marginalia:init`; never write the file into the
+  repository, where git would pick it up.
 - **Shape.** `${CLAUDE_SKILL_DIR}/assets/research-template.md`. Every region between `<!-- begin:<id> -->` and
   `<!-- end:<id> -->` is written through the script below, never by hand. The markers stay in the file so that
   a later run can update it.
@@ -52,8 +53,8 @@ python <script> source <file> --source "<url or path>" --confirms "<the fact it 
 python <script> list <file>
 ```
 
-`init` does nothing when the file exists. Pass `--repository` with the repository's folder name when the file
-goes into the vault: it fills the tag line and the table of contents, which `init` leaves out otherwise.
+`init` does nothing when the file exists. Always pass `--repository` with the repository's folder name: it fills
+the tag line and the table of contents.
 `section` replaces the body of `<id>`, or creates the region at the end of `--parent`, which defaults to
 `threads`. `source` adds or updates one Sources row, keyed by `--source`. `list` prints every region with the
 first line of its body. Every call locks the file, so parallel calls from subagents are safe.

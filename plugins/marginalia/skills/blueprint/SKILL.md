@@ -28,7 +28,8 @@ When the input is empty, ask for a feature description and stop.
   it; do not create a second plan for the same feature.
 - **Location.** The `plans/` folder of the repository's vault folder, as resolved by
   `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `plans/index.md`. When the
-  repository has no vault folder, or outside a git repository, the repository root or the working directory.
+  repository has no vault folder, stop and ask the user to run `/marginalia:init`; never write the plan into the
+  repository, where git would pick it up.
   Links to tasks and other notes in the plan are wikilinks, as the layout describes.
 - **Shape.** Read `${CLAUDE_SKILL_DIR}/assets/plan-template.md` before writing. The plan has exactly the
   template's sections, in the template's order, and follows the instructions in its "How to use this template"

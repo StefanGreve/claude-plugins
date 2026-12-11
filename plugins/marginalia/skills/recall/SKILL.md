@@ -32,8 +32,8 @@ This skill only reads. To change an entry, use `marginalia:file`.
 Say first that the current repository's notes hold nothing on the subject. Then widen the search in this order,
 and stop at the first level that answers the question:
 
-1. The other repository folders of the same vault, such as `$HOME/Desktop/vaults/private/*/`.
-2. The other two vaults under `$HOME/Desktop/vaults/`.
+1. The other repository folders of the same vault, such as `$HOME/Desktop/vaults/private/projects/*/`.
+2. The `projects/` folders of the other two vaults under `$HOME/Desktop/vaults/`.
 
 Skip `.obsidian/`, `template/` and `.migration-backup/`. Label every answer from this search with its vault and
 repository, as in `private/askdb`, because a note about another code base may not apply here. When no vault holds

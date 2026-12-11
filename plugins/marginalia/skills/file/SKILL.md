@@ -63,8 +63,8 @@ When asked to put a file into the vault, move it:
 3. **A Markdown file** takes the file format of the layout: an H1 if it has none, the tag line, a table of contents
    in place of a `## Contents` list, `---` rules, hard-wrapped paragraphs joined into one line each, and wikilinks
    in place of references to files that are now in the vault. Give it a slug name and an index line.
-4. **Any other file** goes to `assets/` under its own name. Link it with `![[<repo>/assets/<name>]]` from the note
-   the user names, or ask which note should link it.
+4. **Any other file** goes to `assets/` under its own name. Link it with `![[projects/<repo>/assets/<name>]]`
+   from the note the user names, or ask which note should link it.
 5. Compare the written file with the original: for Markdown, every heading and every list item must be present;
    for any other file, the bytes must match. Delete the original only then, and report both paths.
 

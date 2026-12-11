@@ -11,8 +11,9 @@ every workstation through the vault's own sync and never appear in a commit.
 | `$HOME/Desktop/repos/work/<name>`       | `$HOME/Desktop/vaults/work`      |
 | `$HOME/Desktop/repos/github/<name>`     | `$HOME/Desktop/vaults/github`    |
 
-`github` holds forks of open-source projects. Each vault holds one folder per repository, named like the
-repository's folder, plus the vault's own `.obsidian/` and `template/` folders.
+`github` holds forks of open-source projects. Each vault keeps its repository folders under `projects/`, one per
+repository and named like the repository's folder, so the vault root stays free for notes that belong to no
+single repository. Beside `projects/` sit the vault's own `.obsidian/` and `template/` folders.
 
 ## Resolving the vault folder
 
@@ -20,7 +21,7 @@ repository's folder, plus the vault's own `.obsidian/` and `template/` folders.
 2. The name of the root's parent folder is the category. It must be `private`, `work` or `github`, and the folder
    above it must be `$HOME/Desktop/repos`. Otherwise stop and say that the repository is outside the tracked
    locations.
-3. The vault folder is `$HOME/Desktop/vaults/<category>/<name>`.
+3. The vault folder is `$HOME/Desktop/vaults/<category>/projects/<name>`.
 
 ## Folders
 
@@ -53,7 +54,7 @@ Tasks use the Tasks plugin's Dataview format, which stays ASCII:
 
 ```markdown
 - [ ] #task Rename the `--out` option to `--output` in the CLI help [created:: 2026-12-10]
-- [ ] #task [[gelyn/tasks/task-ipv6-prefix|Report the HttpListener IPv6 prefix bug to dotnet/runtime]] [created:: 2026-12-10]
+- [ ] #task [[projects/gelyn/tasks/task-ipv6-prefix|Report the HttpListener IPv6 prefix bug to dotnet/runtime]] [created:: 2026-12-10]
 ```
 
 `#task` is the plugin's global filter. A finished task is deleted, never checked, so no done date is recorded. A
@@ -70,9 +71,9 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
 
 >[!SUMMARY] Table of Contents
 >
-> - [[<repo>/<folder>/<file>#First Heading|First Heading]]
->     - [[<repo>/<folder>/<file>#Sub Heading|Sub Heading]]
-> - [[<repo>/<folder>/<file>#Second Heading|Second Heading]]
+> - [[projects/<repo>/<folder>/<file>#First Heading|First Heading]]
+>     - [[projects/<repo>/<folder>/<file>#Sub Heading|Sub Heading]]
+> - [[projects/<repo>/<folder>/<file>#Second Heading|Second Heading]]
 
 ## First Heading
 
@@ -107,10 +108,11 @@ vault configuration that `marginalia:init` writes.
 
 ## Links
 
-Links are Obsidian wikilinks with the path relative to the vault root, as in `[[gelyn/perf/notes#1.1 Measuring]]`
-or `[[gelyn/tasks/task-ipv6-prefix|Summary]]`. Every repository folder holds files named `index.md` and
-`notes.md`, so a bare `[[index]]` resolves to an arbitrary repository. Leave out the `.md` extension, except for
-an asset, whose link keeps its extension: `![[gelyn/assets/flame-graph.png]]`.
+Links are Obsidian wikilinks with the path relative to the vault root, as in
+`[[projects/gelyn/perf/notes#1.1 Measuring]]` or `[[projects/gelyn/tasks/task-ipv6-prefix|Summary]]`. Every
+repository folder holds files named `index.md` and `notes.md`, so a bare `[[index]]` resolves to an arbitrary
+repository. Leave out the `.md` extension, except for an asset, whose link keeps its extension:
+`![[projects/gelyn/assets/flame-graph.png]]`.
 
 ## Sync
 
