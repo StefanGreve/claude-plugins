@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "marginalia",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Keep personal notes, plans, tasks and reviews of a repository in an Obsidian vault outside of it",
   "author": {
     "name": "Stefan Greve",

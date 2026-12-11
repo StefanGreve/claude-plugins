@@ -2,8 +2,9 @@
 # vault they are the content, and this file takes precedence over core.excludesFile
 !*.md
 
-# Obsidian rewrites these on every layout change, so two workstations would conflict on them constantly
+# Obsidian rewrites these on every layout change or graph zoom, so two workstations would conflict on them constantly
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.obsidian/graph.json
 .obsidian/cache
 .trash/
