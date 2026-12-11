@@ -16,8 +16,8 @@ effort: medium
 
 # Recall from the vault
 
-Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first, then resolve the vault folder as it describes. When
-the folder does not exist, say so and suggest `/marginalia:init`.
+Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first, then resolve the vault folder as it describes. A missing
+folder means the repository has no notes of that kind yet; say so, and widen the search as described below.
 
 This skill only reads. To change an entry, use `marginalia:file`.
 

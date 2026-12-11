@@ -40,7 +40,9 @@ file it needs.
 
 ## The index rule
 
-Every folder except `assets/` has an `index.md`, which is a table of contents and nothing more:
+A folder exists only once it holds an entry: the first entry creates it, together with its `index.md`, and no
+folder or `index.md` is ever created empty. Every folder except `assets/` has an `index.md`, which is a table of
+contents and nothing more:
 
 - An entry of one to five lines sits in `index.md` itself. In `tasks/`, the measure is sentences instead: a task of
   one to five sentences, its sub-bullets included, stays a `#task` line in `tasks/index.md`.

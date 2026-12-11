@@ -55,10 +55,12 @@ pull)
     ;;
 push)
     message=$2
-    [ -d "$vault/projects/$name" ] || { echo "marginalia: no vault folder at $vault/projects/$name" >&2; exit 2; }
-    git -C "$vault" add -A -- "projects/$name" .gitignore .obsidian template 2>/dev/null
+    # the repository folder only exists once it holds an entry; the vault's own config is committed regardless
+    paths=(.gitignore .obsidian template)
+    [ -d "$vault/projects/$name" ] && paths+=("projects/$name")
+    git -C "$vault" add -A -- "${paths[@]}" 2>/dev/null
     if git -C "$vault" diff --cached --quiet; then
-        echo "marginalia: nothing to commit in $vault/projects/$name"
+        echo "marginalia: nothing to commit for $name in the $category vault"
         exit 0
     fi
     git -C "$vault" commit --quiet -m "$message" || exit 1

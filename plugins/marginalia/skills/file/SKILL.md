@@ -14,10 +14,11 @@ effort: medium
 # File into the vault
 
 Read `${CLAUDE_SKILL_DIR}/../../references/layout.md` first, then resolve the vault folder as it describes. When
-the folder does not exist, stop and ask the user to run `/marginalia:init`. Never fall back to a file at the
-repository root. The templates are in `${CLAUDE_SKILL_DIR}/../../templates/`. The sync command is
-`marginalia-sync push "<message>"`. Run it in exactly this form, which `allowed-tools`
-pre-approves.
+the vault itself, `$HOME/Desktop/vaults/<category>`, does not exist, stop and ask the user to run
+`/marginalia:init`. A missing repository folder or subfolder is no reason to stop: create it with the entry, as
+the layout's index rule says. Never fall back to a file at the repository root. The templates are in
+`${CLAUDE_SKILL_DIR}/../../templates/`. The sync command is `marginalia-sync push "<message>"`. Run it in exactly
+this form, which `allowed-tools` pre-approves.
 
 ## Choose the target
 

@@ -42,12 +42,11 @@ Never overwrite a file that exists, because Obsidian keeps the user's own settin
 written, not the plugin code. When any file was written, tell the user to reopen the vault in Obsidian, turn off
 restricted mode, and install Tasks and Templater from the community plugins, which then pick up these settings.
 
-## 2. Create the folder
+## 2. Resolve the folder
 
-Resolve the vault folder as the layout describes. Create every folder of the layout in it. Each folder except
-`assets/` gets an `index.md`: `tasks/` from `tasks-index.md`, every other folder from `index.md`, with the
-folder's name as title and a one-sentence description of what it holds. Never overwrite a file that exists; a
-second run completes a folder and changes nothing else.
+Resolve the vault folder as the layout describes, but create no folder in it yet: a folder exists only once it
+holds an entry, as the layout's index rule says. Step 4 creates the folders that the folded notes fill, and the
+writing skills create the others on their first entry. Never overwrite a file that exists.
 
 ## 3. Record it in memory
 
