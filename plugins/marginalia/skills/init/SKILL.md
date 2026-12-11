@@ -63,8 +63,8 @@ In the repository's memory folder:
   ---
 
   The notes of this repository live in `<vault folder>`, outside the repository: `notes/`, `ideas/`, `plans/`,
-  `tasks/`, `reviews/` and `perf/`, each with an `index.md` table of contents. Open tasks are in
-  `tasks/index.md`. Write there through `marginalia:file`, never into note files at the repository root.
+  `tasks/`, `reviews/` and `perf/`, each with an index file named after the folder. Open tasks are in
+  `tasks/tasks.md`. Write there through `marginalia:file`, never into note files at the repository root.
   ```
 
 - Add the pointer line from the layout to `MEMORY.md`, unless it is already there. Create `MEMORY.md` if it is

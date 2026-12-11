@@ -21,9 +21,10 @@ folder means the repository has no notes of that kind yet; say so, and widen the
 
 This skill only reads. To change an entry, use `marginalia:file`.
 
-- Start with the `index.md` of the folder the question points to, and open a linked file only when the summary
-  does not answer the question. For a question that names no folder, search the whole vault folder with Grep.
-- "Which tasks are open" lists every `#task` line of `tasks/index.md` under its heading, without the tag and the
+- Start with the index file of the folder the question points to, such as `plans/plans.md`, and open a linked
+  file only when the summary does not answer the question. For a question that names no folder, search the
+  whole vault folder with Grep.
+- "Which tasks are open" lists every `#task` line of `tasks/tasks.md` under its heading, without the tag and the
   `created` field, and with the summary text of linked tasks.
 - Quote what the vault says, and name the file each answer comes from as a wikilink.
 

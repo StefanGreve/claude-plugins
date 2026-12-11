@@ -38,18 +38,18 @@ needs research and steps is the job of `marginalia:blueprint`; suggest it instea
 
 ## Write the entry
 
-- Apply the index rule: up to five lines go into the folder's `index.md`, anything longer into a dedicated file
-  with a one-line wikilink summary in `index.md`. For a task, count sentences instead of lines: up to five
-  sentences stay in `tasks/index.md`. Write the file and its index line in the same step.
+- Apply the index rule: up to five lines go into the folder's index file, such as `ideas/ideas.md`, anything
+  longer into a dedicated file with a one-line wikilink summary in the index file. For a task, count sentences
+  instead of lines: up to five sentences stay in `tasks/tasks.md`. Write the file and its index line in the same step.
 - A dedicated file starts from its template and follows the file format of the layout: H1, tag line, table of
   contents once it has two `##` headings, `---` above every later `##`, and every paragraph and list item on one
   line, without hard wrapping.
-- A task line is `- [ ] #task <text> [created:: <today as yyyy-MM-dd>]`, under the heading of `tasks/index.md`
+- A task line is `- [ ] #task <text> [created:: <today as yyyy-MM-dd>]`, under the heading of `tasks/tasks.md`
   that matches its urgency. A long task links its file in place of `<text>`.
 - When an entry on the same subject exists, update it instead of adding a second one.
 - Benchmark results are appended to `perf/benchmarks.md` under a `## <yyyy-MM-dd> <short commit>` heading, with
   the command that produced them and the machine they ran on. Create the file from `benchmarks.md` on first use,
-  and list it in `perf/index.md`. Append; never rewrite earlier results.
+  and list it in `perf/perf.md`. Append; never rewrite earlier results.
 - Commit and push as the layout's Sync section describes, once per request, after the entry and its index line
   are both written.
 - Reply with the path written, the index line and the sync result, so the user sees where it went.

@@ -35,20 +35,21 @@ single repository. Beside `projects/` sit the vault's own `.obsidian/` and `temp
 | `perf/`    | Performance notes, measurements and benchmark results | `<slug>.md`, `benchmarks.md`       |
 | `assets/`  | Images, PDFs, logs and other files that are not notes | the original file name             |
 
-A `<slug>` is two to four lowercase words joined by hyphens. `assets/` has no `index.md`; a note links to the
-file it needs.
+A `<slug>` is two to four lowercase words joined by hyphens, and never the folder's own name, which its index
+file takes. `assets/` has no index file; a note links to the file it needs.
 
 ## The index rule
 
-A folder exists only once it holds an entry: the first entry creates it, together with its `index.md`, and no
-folder or `index.md` is ever created empty. Every folder except `assets/` has an `index.md`, which is a table of
-contents and nothing more:
+Every folder except `assets/` has an index file named after the folder, as in `ideas/ideas.md` or
+`tasks/tasks.md`, so that Obsidian's tabs, search results and graph show which folder a file indexes. A folder
+exists only once it holds an entry: the first entry creates it, together with its index file, and no folder or
+index file is ever created empty. The index file is a table of contents and nothing more:
 
-- An entry of one to five lines sits in `index.md` itself. In `tasks/`, the measure is sentences instead: a task of
-  one to five sentences, its sub-bullets included, stays a `#task` line in `tasks/index.md`.
-- A longer entry gets a dedicated file. `index.md` then holds a one-line summary of it, written as a wikilink to
-  that file.
-- `index.md` may group its entries under `##` headings, as the tasks index does with its priorities.
+- An entry of one to five lines sits in the index file itself. In `tasks/`, the measure is sentences instead: a
+  task of one to five sentences, its sub-bullets included, stays a `#task` line in `tasks/tasks.md`.
+- A longer entry gets a dedicated file. The index file then holds a one-line summary of it, written as a wikilink
+  to that file.
+- The index file may group its entries under `##` headings, as `tasks/tasks.md` does with its priorities.
 
 ## Tasks
 
@@ -103,17 +104,17 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
 
 ## Templates
 
-`templates/` at the plugin root holds the starting point of every common file: `index.md`, `tasks-index.md`,
-`note.md`, `task.md`, `review.md` and `benchmarks.md`. Replace every `{placeholder}`, drop a placeholder line
-that has nothing to say, and build the table of contents from the final headings. `templates/obsidian/` holds the
-vault configuration that `marginalia:init` writes.
+`templates/` at the plugin root holds the starting point of every common file: `index.md` for an index file,
+`tasks-index.md` for `tasks/tasks.md`, `note.md`, `task.md`, `review.md` and `benchmarks.md`. Replace every
+`{placeholder}`, drop a placeholder line that has nothing to say, and build the table of contents from the final
+headings. `templates/obsidian/` holds the vault configuration that `marginalia:init` writes.
 
 ## Links
 
 Links are Obsidian wikilinks with the path relative to the vault root, as in
 `[[projects/gelyn/perf/notes#1.1 Measuring]]` or `[[projects/gelyn/tasks/task-ipv6-prefix|Summary]]`. Every
-repository folder holds files named `index.md` and `notes.md`, so a bare `[[index]]` resolves to an arbitrary
-repository. Leave out the `.md` extension, except for an asset, whose link keeps its extension:
+repository folder holds index files with the same names, such as `tasks.md` and `notes.md`, so a bare `[[tasks]]`
+resolves to an arbitrary repository. Leave out the `.md` extension, except for an asset, whose link keeps its extension:
 `![[projects/gelyn/assets/flame-graph.png]]`.
 
 ## Sync

@@ -4,9 +4,9 @@
 
 >[!SUMMARY] Table of Contents
 >
-> - [[projects/{repo}/tasks/index#Now|Now]]
-> - [[projects/{repo}/tasks/index#Next|Next]]
-> - [[projects/{repo}/tasks/index#Later|Later]]
+> - [[projects/{repo}/tasks/tasks#Now|Now]]
+> - [[projects/{repo}/tasks/tasks#Next|Next]]
+> - [[projects/{repo}/tasks/tasks#Later|Later]]
 
 ## Now
 

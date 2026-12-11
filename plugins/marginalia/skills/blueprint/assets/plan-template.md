@@ -2,7 +2,7 @@
 
 #<repository> #plans
 
-Retires the `<entry title>` entry under `<section>` in [[projects/<repository>/tasks/index]]. Every step below stands on its own: it names the files, the change, how to verify it, and what "done" looks like, so the work can stop and resume between any two steps with the suite green.
+Retires the `<entry title>` entry under `<section>` in [[projects/<repository>/tasks/tasks]]. Every step below stands on its own: it names the files, the change, how to verify it, and what "done" looks like, so the work can stop and resume between any two steps with the suite green.
 
 <!--
 How to use this template:

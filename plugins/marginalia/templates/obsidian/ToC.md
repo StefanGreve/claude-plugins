@@ -4,7 +4,7 @@
 
     let lines = (await tp.file.content).split('\n');
 
-    // marginalia vaults hold an index.md per folder, so links carry the vault-relative path, not the bare title
+    // marginalia vaults hold index files of the same name in every repository folder, so links carry the vault-relative path, not the bare title
     let path = tp.file.path(true).replace(/\.md$/, '');
 
     let fence = false;

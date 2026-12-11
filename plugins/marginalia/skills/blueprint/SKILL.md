@@ -27,7 +27,7 @@ When the input is empty, ask for a feature description and stop.
   lowercase words joined by hyphens, as in `plan-themes.md`. When a file with that name already exists, update
   it; do not create a second plan for the same feature.
 - **Location.** The `plans/` folder of the repository's vault folder, as resolved by
-  `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `plans/index.md`. Create
+  `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `plans/plans.md`. Create
   the folder with the plan when it does not exist yet. When the vault itself is missing, stop and ask the user to
   run `/marginalia:init`; never write the plan into the repository, where git would pick it up.
   Links to tasks and other notes in the plan are wikilinks, as the layout describes.

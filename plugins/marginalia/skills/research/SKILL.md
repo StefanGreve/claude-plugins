@@ -27,7 +27,7 @@ When the input is empty, ask for a question and stop.
   words joined by hyphens. When a file with that name already exists, continue it; do not start a second file
   on the same topic.
 - **Location.** The `notes/` folder of the repository's vault folder, as resolved by
-  `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `notes/index.md`. Create
+  `${CLAUDE_SKILL_DIR}/../../references/layout.md`, with a one-line wikilink summary in `notes/notes.md`. Create
   the folder with the file when it does not exist yet. When the vault itself is missing, stop and ask the user to
   run `/marginalia:init`; never write the file into the repository, where git would pick it up.
 - **Shape.** `${CLAUDE_SKILL_DIR}/assets/research-template.md`. Every region between `<!-- begin:<id> -->` and
