@@ -9,28 +9,31 @@ will not match your own house style out of the box.
 
 ## Usage
 
-Register the marketplace, then install the plugin:
+Register the marketplace, then install a plugin:
 
 ```sh
 claude plugin marketplace add stefangreve/claude-plugins
-claude plugin install devkit@stefangreve-plugins
+claude plugin install <plugin>@stefangreve-plugins
 ```
 
 ## Plugins
 
-| Plugin       | Purpose                                                                          |
-| ------------ | -------------------------------------------------------------------------------- |
-| `devkit`     | Personal skills that drive my day-to-day workflow with Claude                    |
-| `marginalia` | Personal notes, plans, tasks and reviews of a repository in an Obsidian vault    |
-| `gelyn`      | Companion skills for authoring and configuring a gelyn blog                      |
+| Plugin                               | Purpose                                                                       |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
+| [`devkit`](docs/devkit.md)           | Personal skills that drive my day-to-day workflow with Claude                 |
+| [`marginalia`](docs/marginalia.md)   | Personal notes, plans, tasks and reviews of a repository in an Obsidian vault |
+| `gelyn`                              | Companion skills for authoring and configuring a gelyn blog                   |
 
 Claude loads a skill on its own when the request matches its description, so a
-slash command is a shortcut rather than the only entry point. Run `claude plugin
-details devkit@stefangreve-plugins` for the current inventory.
+slash command is a shortcut, not the only entry point. Run `claude plugin
+details <plugin>@stefangreve-plugins` for the current inventory.
+
+The `gelyn` plugin lives in the [gelyn](https://github.com/StefanGreve/gelyn)
+repository, and the marketplace references it from there.
 
 ## Development
 
-Validate both manifests before pushing, and treat warnings as errors:
+Validate every manifest before pushing, and treat warnings as errors:
 
 ```text
 claude plugin validate . --strict
