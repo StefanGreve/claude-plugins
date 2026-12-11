@@ -15,6 +15,7 @@ repository under `~/Desktop/repos/<category>/<name>` writes to the vault folder
 | `blueprint`  | Write an implementation plan into `plans/`                              |
 | `research`   | Collect research findings into `notes/`                                 |
 | `weave`      | Link notes where it adds insight, normalize and extend topic tags       |
+| `prune`      | Remove, reword or annotate notes that the code has made stale           |
 
 ## Setup
 
@@ -33,6 +34,11 @@ git -C ~/Desktop/vaults/private push -u origin master
 on every repository of its vault. It proposes a short list of links, each with
 the reason it adds, and tag changes, and writes only what you confirm. Canonical
 tags, their aliases and declined proposals live in `tags.md` at the vault root.
+
+`/marginalia:prune` checks the current repository's notes against its source
+code and history. Up to three Opus subagents check the notes in parallel, and every
+proposed change comes with its evidence, a `path:line` or a commit. Reviews and
+benchmarks stay as recorded and only get a note when the code has moved on.
 
 ## Sync
 
