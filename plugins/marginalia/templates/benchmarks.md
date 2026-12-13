@@ -7,7 +7,7 @@ Results are appended, newest last. Earlier results are never rewritten.
 ## {date} {commit}
 
 - **Command.** `{command}`
-- **Machine.** {CPU, memory, operating system, runtime version}
+- **Machine.** `{host}`: {CPU, memory, operating system, runtime version}
 
 | Benchmark | Mean | Min | Allocated |
 |-----------|------|-----|-----------|

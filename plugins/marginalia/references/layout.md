@@ -89,6 +89,11 @@ Every note follows the shape of the user's Obsidian wiki, with an H1 title kept 
 - **Tag line.** The repository as `#project/<repo>`, the folder, and up to three topic tags, as in
   `#project/gelyn #notes #dotnet #linux`. The first two are structural and follow from the file's path; the
   topic tags follow the Tags section. Folder tags are plural, so they never match the Tasks filter `#task`.
+- **Workstation line.** A note that records an observation tied to a machine, such as an environment change, a
+  measured effect or a reproduced failure, names that machine in a paragraph directly below the tag line:
+  ``Workstation: `<host>` (<operating system>)``. Read the host when writing, with `$env:COMPUTERNAME` on Windows
+  and `hostname` on macOS and Linux. A single observation from another machine gets an inline ``(on `<host>`)``
+  instead. Notes without such observations, such as ideas, plans and index files, have no Workstation line.
 - **Table of contents.** Only in a file with two or more `##` headings. It lists the `##` and `###` headings in
   order, nesting `###` by four spaces. The heading part of a link leaves out `:`, `|`, `^`, `#`, `[` and `]`,
   which Obsidian does not accept there, while the display text keeps the heading as written. Update the table
