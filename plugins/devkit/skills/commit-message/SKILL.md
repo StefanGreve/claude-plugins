@@ -8,11 +8,12 @@ when_to_use: After completing a task in a git repository, or whenever asked to s
   review a commit message.
 argument-hint: "[atomic] [minimal|normal|verbose|detailed]"
 context: fork
-model: haiku
+model: sonnet
 effort: medium
 allowed-tools:
   - Bash(git status:*)
   - Bash(git diff:*)
+  - Bash(head:*)
   - Bash(git log:*)
   - Bash(git branch:*)
   - Bash(git check-ignore:*)
@@ -48,8 +49,18 @@ defaults; the history shows what this repository actually does.
 ## Establish what the commit records
 
 The invoker stages what they want committed, so the index defines the message. Run `git status --short` for
-the shape of the tree, then `git diff --staged` to read the change itself. Describe the staged set and
+the shape of the tree and `git diff --staged --stat` for the list of staged paths. Describe the staged set and
 nothing else.
+
+Read the staged diff of every path in that list before writing. The stat names files, never the change, so a
+path you have not read cannot go into the message, and a message written from the stat alone misses whatever
+the largest files hold.
+
+- Read small paths together, with `git diff --staged -- <path> <path>`.
+- For a path that adds or changes more than about 150 lines, read its start with
+  `git diff --staged -- <path> | head -n 40`. A file states its purpose at its top. Read further when those
+  lines leave its role unclear.
+- A binary path shows no content. Its name and its place in the tree describe it.
 
 - When nothing is staged, reply with one sentence saying so and stop. Do not fall back to `git diff` and
   describe the working tree: with an empty index there is no commit to name, and a message written against

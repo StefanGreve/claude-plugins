@@ -22,7 +22,9 @@ follows fixed rules.
 
 `/devkit:commit-message` describes the staged set only and never commits. It
 reads the last ten subjects first, so a ticket prefix or a Conventional Commits
-style that the history uses takes precedence over the defaults.
+style that the history uses takes precedence over the defaults. It reads the
+staged diff of every path before writing, and at least the first 40 lines of a
+large one.
 
 | Form       | Output                                                    |
 | ---------- | --------------------------------------------------------- |
