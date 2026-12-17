@@ -2,11 +2,12 @@
 name: commit-message
 description: Write a git commit message in Stefan's conventions, using the one-line `minimal` form by default
   and the bulleted `normal`, `verbose`, or `detailed` forms on request, with a Co-authored-by trailer on
-  multiline messages when Claude wrote the majority of the code and the repository's history already records
-  coding agents that way.
+  multiline messages when the repository's history already records coding agents that way and no memory of the
+  repository rules it out.
 when_to_use: After completing a task in a git repository, or whenever asked to suggest, write, reword, or
   review a commit message.
 argument-hint: "[atomic] [minimal|normal|verbose|detailed]"
+context: fork
 model: haiku
 effort: medium
 allowed-tools:
@@ -15,9 +16,13 @@ allowed-tools:
   - Bash(git log:*)
   - Bash(git branch:*)
   - Bash(git check-ignore:*)
+  - Bash(git rev-parse:*)
+  - Bash(grep:*)
 ---
 
 # Commit message
+
+Arguments of this invocation: `[$ARGUMENTS]`. Empty brackets mean that none were given.
 
 Return the commit message and nothing else: a single fenced `text` block, with no preamble, explanation, or
 follow-up. The invoker copies it as is, so anything around it is noise. That includes a sentence explaining the
@@ -60,9 +65,7 @@ nothing else.
 
 ## Choose the form
 
-The invocation selects the form; without a form argument, use `minimal`. Read the form from the arguments of
-the current invocation alone. A form named by an earlier invocation in the same conversation does not carry
-over, so an invocation without an argument is `minimal` even directly after a `verbose` one.
+The arguments line at the top selects the form. Without a form argument, as with empty brackets, use `minimal`.
 
 Do not switch to a longer form on your own judgment. The size of the diff has no bearing on the form, and
 neither has a cause worth explaining or a decision worth recording: a `minimal` message names the intent and
@@ -169,20 +172,34 @@ so it scans the whole history at little cost:
 git log -1 --format=%h -i -E --grep="^Co-authored-by:.*(claude|copilot|codex|cursor|gemini|noreply@anthropic\.com)"
 ```
 
-If it prints nothing, the repository does not use the trailer, so omit it in every form, whoever wrote the code.
-If it prints a hash, the convention exists and the rules below apply. The threshold of most subjects does not
-apply here: the trailer appears only on commits an agent wrote, so a single match establishes the convention.
+If it prints nothing, the repository does not use the trailer, so omit it in every form. If it prints a hash,
+the convention exists, and every multiline message ends with the trailer unless a note of the repository rules
+it out. The threshold of most subjects does not apply here: the trailer appears only on commits an agent wrote,
+so a single match establishes the convention. The `minimal` form takes no trailer.
 
-When Claude wrote the majority of the code, end a multiline message with a trailer naming the model that wrote
-it, separated from the bullets by a blank line:
+A CLAUDE.md file that rules the trailer out is already in your context. The repository's auto memory is not,
+because this skill runs without the conversation, so search it. Take the path that `git rev-parse
+--show-toplevel` prints, replace every character other than a letter or a digit with `-`, and run:
+
+```text
+grep -ri -e co-author -e trailer "$HOME/.claude/projects/<that name>/memory"
+```
+
+A memory that rules the trailer out for this repository wins over the history. A missing directory or no match
+leaves the history in charge.
+
+This skill cannot know which model wrote the code, so the trailer repeats the most recent agent trailer of the
+history. Take it from the first line that matches the pattern above in the output of:
+
+```text
+git log -1 --format=%(trailers:key=Co-authored-by) -i -E --grep="^Co-authored-by:.*(claude|copilot|codex|cursor|gemini|noreply@anthropic\.com)"
+```
+
+Copy that line as it is, separated from the bullets by a blank line:
 
 ```text
 Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
 ```
-
-This skill runs on Haiku whatever the session model is, so the model you are running as is not necessarily
-the one that wrote the code. Name the model only when the conversation establishes which one wrote the code;
-otherwise omit the trailer rather than guess. The `minimal` form takes no trailer.
 
 ## Atomic commits
 

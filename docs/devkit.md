@@ -34,9 +34,11 @@ style that the history uses takes precedence over the defaults.
 `atomic` checks whether the staged set holds several unrelated changes and, if
 so, proposes one commit per change with the commands to split the index.
 
-A `Co-authored-by` trailer is added to multiline messages only when Claude wrote
-most of the code and the repository's history already records coding agents
-that way.
+The skill runs in a forked context, so it sees its own arguments and never the
+form of an earlier invocation. A `Co-authored-by` trailer is added to multiline
+messages when the repository's history already records coding agents that way,
+and it repeats the most recent such trailer. A CLAUDE.md file or a note in the
+repository's auto memory that rules the trailer out takes precedence.
 
 ## Docs
 
